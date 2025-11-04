@@ -12,6 +12,7 @@ const walletRoutes = require('./routes/walletRoutes');
 const tokenMarketRoutes = require('./routes/tokenMarketRoutes');
 const gameRoutes = require('./routes/gameRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
+const healthRoutes = require('./routes/healthRoutes');
 
 // Import middleware
 const { authenticate } = require('./middleware/auth');
@@ -71,6 +72,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
 // Routes
 app.use('/api', authRoutes);
+app.use('/api', healthRoutes);
 
 // Apply checkUserStatus middleware to all protected routes except for auth routes
 // This ensures that only ACTIVE users can access these endpoints
